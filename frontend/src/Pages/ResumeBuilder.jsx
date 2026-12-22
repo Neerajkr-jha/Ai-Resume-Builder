@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { sectionError } from "../resumeValidation";
 import {
@@ -119,8 +119,9 @@ function ResumeBuilder() {
   }
 };
 
-  // download
+  const pdfDialog = useRef(null);
   const downloadResume = async () => {
+    pdfDialog.current.close();
     await document.fonts.ready;
     window.print();
   }
@@ -273,9 +274,21 @@ function ResumeBuilder() {
                   {resumeData.public ? <EyeIcon className="size-4"/> : <EyeOffIcon className="size-4"/>}
                   {resumeData.public ? 'Public': 'Private'}
                 </button>
-                <button onClick={downloadResume} title="Choose Save as PDF for an A4 resume with clickable links" aria-label="Download A4 PDF" className='flex items-center p-2 px-4 gap-2 text-xs bg-linear-to-br from-blue-100 to-blue-200 text-blue-600 rounded-xl ring-blue-300 hover:ring transition-color border hover:border-blue-600'>
+                <button onClick={() => pdfDialog.current.showModal()} title="Download PDF" aria-label="Download A4 PDF" aria-haspopup="dialog" className='flex items-center p-2 px-4 gap-2 text-xs bg-linear-to-br from-blue-100 to-blue-200 text-blue-600 rounded-xl ring-blue-300 hover:ring transition-color border hover:border-blue-600'>
                   <DownloadIcon  className="size-4"/>
                 </button>
+                <dialog ref={pdfDialog} aria-labelledby="pdf-heading" aria-describedby="pdf-help"
+                  className="m-auto w-[min(26rem,90vw)] rounded-xl p-6 shadow-xl backdrop:bg-slate-900/40">
+                  <h2 id="pdf-heading" className="font-semibold text-lg text-slate-900">Save a PDF with clickable links</h2>
+                  <p id="pdf-help" className="mt-3 text-sm leading-6 text-slate-700">
+                    In the print window, choose <strong>Save as PDF</strong> under Destination.
+                    Microsoft Print to PDF can remove LinkedIn, Live and GitHub links.
+                  </p>
+                  <div className="mt-5 flex justify-end gap-3 text-sm">
+                    <button onClick={() => pdfDialog.current.close()} className="px-3 py-2 text-slate-600">Cancel</button>
+                    <button onClick={downloadResume} className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Open print window</button>
+                  </div>
+                </dialog>
               </div>
             </div>
               {/* --- resume-preview --- */}
