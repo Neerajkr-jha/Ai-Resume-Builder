@@ -14,8 +14,8 @@ function PersonalInfoForm({ data, onChange, removeBackground, setRemoveBackgroun
     { key: "phone", label: "Phone Number", icon: Phone, type: "tel" },
     { key: "location", label: "Location", icon: MapPin, type: "text" },
     { key: "profession", label: "Profession", icon: BriefcaseBusiness, type: "text" },
-    { key: "linkedin", label: "Linkedin Profile", icon: Linkedin, type: "url" },
-    { key: "website", label: "Personal Website", icon: Globe, type: "url" },
+    { key: "linkedin", label: "LinkedIn", icon: Linkedin, type: "url", placeholder: "LinkedIn URL" },
+    { key: "website", label: "Portfolio", icon: Globe, type: "url", placeholder: "Portfolio URL" },
   ];
 
   return (
@@ -71,18 +71,19 @@ function PersonalInfoForm({ data, onChange, removeBackground, setRemoveBackgroun
 
         return (
           <div key={field.key} className="space-y-1 mt-5">
-            <label className="flex items-center gap-2 text-sm font-medium text-gray-600">
+            <label htmlFor={field.key} className="flex items-center gap-2 text-sm font-medium text-gray-600">
               <Icon className="size-4" />
               {field.label}
               {field.required && <span className="text-red-500">*</span>}
             </label>
 
             <input
+              id={field.key}
               type={field.type}
               value={data[field.key] || ""}
               onChange={(e) => handleChange(field.key, e.target.value)}
               className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors text-sm"
-              placeholder={`Enter your ${field.label.toLowerCase()}`}
+              placeholder={field.placeholder ?? `Enter your ${field.label.toLowerCase()}`}
               required={field.required}
             />
           </div>

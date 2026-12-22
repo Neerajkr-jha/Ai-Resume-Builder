@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { dummyResumeData } from "../assets/assets";
+import { sectionError } from "../resumeValidation";
 import {
   ArrowLeftIcon,
   Briefcase,
@@ -74,6 +74,8 @@ function ResumeBuilder() {
   ];
 
   const activeSection = sections[activeSectionIndex];
+  const error = sectionError(activeSection.id, resumeData);
+  const canAdvance = !error && activeSectionIndex < sections.length - 1;
 
   useEffect(() => {
     loadExistingResume();
@@ -190,13 +192,23 @@ function ResumeBuilder() {
                       Previous
                     </button>
                   )}
-                   <button onClick={()=>setActiveSectionIndex((prevIndex)=>Math.min(prevIndex+1,sections.length-1))} className={`flex items-center gap-3 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 transition-all ${activeSectionIndex === sections.length-1 && `opacity-50`}`} disabled={activeSectionIndex === sections.length-1}>
+                   <button
+                     onClick={() => setActiveSectionIndex(activeSectionIndex + 1)}
+                     disabled={!canAdvance}
+                     aria-describedby={error ? "section-error" : undefined}
+                     className="flex items-center gap-3 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                   >
                     Next
                       <ChevronRight className="size-4"/>
                     </button>
                 </div>
                </div>
                {/* form content */}
+               {error && (
+                 <p id="section-error" role="status" className="mb-4 text-sm text-amber-800">
+                   {error}
+                 </p>
+               )}
                <div className="space-y-6">
                 {/* for personal information */}
                 {activeSection.id === 'personal' && (

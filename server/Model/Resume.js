@@ -62,7 +62,7 @@ const ResumeSchema = new mongoose.Schema({
             default:''
         },
     },
-    experience:{
+    experience:[{
         company:{
             type:String
         },
@@ -78,11 +78,11 @@ const ResumeSchema = new mongoose.Schema({
         description:{
             type:String
         },
-        isCurrent:{
+        is_current:{
             type:Boolean
         },
-    },
-    project:{
+    }],
+    project:[{
         name:{
             type:String
         },
@@ -98,15 +98,15 @@ const ResumeSchema = new mongoose.Schema({
         github_link:{
             type:String
         },
-    },
-    education:{
+    }],
+    education:[{
         institution:{
             type:String
         },
         degree:{
             type:String
         },
-        feild:{
+        field:{
             type:String
         },
         graduation_date:{
@@ -115,8 +115,24 @@ const ResumeSchema = new mongoose.Schema({
         gpa:{
             type:String
         }
-    },
+    }],
 },{timestamps:true,minimize:false})
+
+// Older resumes stored single entries and used different field names.
+ResumeSchema.pre("init", function (data) {
+    for (const key of ["experience", "education", "project"]) {
+        const value = data[key]
+        if (!Array.isArray(value)) {
+            data[key] = value && Object.keys(value).length ? [value] : []
+        }
+    }
+    for (const entry of data.education) {
+        if (entry.feild !== undefined) entry.field ??= entry.feild
+    }
+    for (const entry of data.experience) {
+        if (entry.isCurrent !== undefined) entry.is_current ??= entry.isCurrent
+    }
+})
 
 export default mongoose.models.Resume ||
   mongoose.model("Resume", ResumeSchema);

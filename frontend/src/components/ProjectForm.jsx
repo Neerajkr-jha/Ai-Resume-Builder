@@ -89,7 +89,7 @@ function ProjectForm({ data, onChange }) {
                 onChange={(e) =>
                   updateProject(index, "live_link", e.target.value)
                 }
-                placeholder="Live Project URL"
+                placeholder="Live Project URL (optional)"
                 className="px-3 py-2 text-sm rounded-lg"
               />
 
@@ -100,7 +100,7 @@ function ProjectForm({ data, onChange }) {
                 onChange={(e) =>
                   updateProject(index, "github_link", e.target.value)
                 }
-                placeholder="GitHub Repository URL"
+                placeholder="GitHub Repository URL (optional)"
                 className="px-3 py-2 text-sm rounded-lg"
               />
             </div>

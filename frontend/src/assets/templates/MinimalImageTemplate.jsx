@@ -1,3 +1,4 @@
+import ProfileLinks from "../../components/ProfileLinks";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 const MinimalImageTemplate = ({ data, accentColor }) => {
@@ -76,6 +77,7 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
                   <span>{data.personal_info.location}</span>
                 </div>
               )}
+              <ProfileLinks info={data.personal_info} />
             </div>
           </section>
 

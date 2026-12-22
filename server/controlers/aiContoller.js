@@ -83,15 +83,15 @@ export const uploadResume = async (req, res) => {
         location:{ type:String, default:'' }, 
         linkedin:{ type:String, default:'' }, 
         website:{ type:String, default:'' } },
-        experience: { 
+        experience: [{
               company:{ type:String }, 
               position:{ type:String }, 
               start_date:{ type:String }, 
               end_date:{ type:String }, 
               description:{ type:String }, 
-        isCurrent:{ type:Boolean } },
-        project: { name:{ type:String }, type:{ type:String }, description:{ type:String } },
-        education: { institution:{ type:String }, degree:{ type:String }, feild:{ type:String }, graduation_date:{ type:String }, gpa:{ type:String } },
+        is_current:{ type:Boolean } }],
+        project: [{ name:{ type:String }, type:{ type:String }, description:{ type:String } }],
+        education: [{ institution:{ type:String }, degree:{ type:String }, field:{ type:String }, graduation_date:"YYYY-MM", gpa:{ type:String } }]
 
        }
        `

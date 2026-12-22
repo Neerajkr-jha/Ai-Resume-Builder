@@ -1,3 +1,4 @@
+import ProfileLinks from "../../components/ProfileLinks";
 
 const MinimalTemplate = ({ data, accentColor }) => {
     const formatDate = (dateStr) => {
@@ -21,12 +22,7 @@ const MinimalTemplate = ({ data, accentColor }) => {
                     {data.personal_info?.email && <span>{data.personal_info.email}</span>}
                     {data.personal_info?.phone && <span>{data.personal_info.phone}</span>}
                     {data.personal_info?.location && <span>{data.personal_info.location}</span>}
-                    {data.personal_info?.linkedin && (
-                        <span className="break-all">{data.personal_info.linkedin}</span>
-                    )}
-                    {data.personal_info?.website && (
-                        <span className="break-all">{data.personal_info.website}</span>
-                    )}
+                    <ProfileLinks info={data.personal_info} />
                 </div>
             </header>
 

@@ -1,4 +1,5 @@
-import { Mail, Phone, MapPin, Linkedin, Globe } from "lucide-react";
+import ProfileLinks from "../../components/ProfileLinks";
+import { Mail, Phone, MapPin } from "lucide-react";
 
 const ModernTemplate = ({ data, accentColor }) => {
   const formatDate = (dateStr) => {
@@ -43,36 +44,7 @@ const ModernTemplate = ({ data, accentColor }) => {
               <span>{data.personal_info.location}</span>
             </div>
           )}
-          {data.personal_info?.linkedin && (
-            <a
-              href={
-                data.personal_info.linkedin.startsWith("http")
-                  ? data.personal_info.linkedin
-                  : `https://${data.personal_info.linkedin}`
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:underline"
-            >
-              <Linkedin className="size-4" />
-              <span>LinkedIn</span>
-            </a>
-          )}
-          {data.personal_info?.website && (
-            <a
-              href={
-                data.personal_info.website.startsWith("http")
-                  ? data.personal_info.website
-                  : `https://${data.personal_info.website}`
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:underline"
-            >
-              <Globe className="size-4" />
-              <span>Portfolio</span>
-            </a>
-          )}
+          <ProfileLinks info={data.personal_info} />
         </div>
       </header>
 
