@@ -1,7 +1,7 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm 14mm;
+    margin: 0;
   }
 
   /* Remove editor and navigation boxes without taking the resume out of page flow. */
@@ -12,17 +12,75 @@
   :is(body, body *):has(#resume-preview) > :not(#resume-preview, :has(#resume-preview)) {
     display: none !important;
   }
+}
 
-  html:has(#resume-preview) {
-    font-size: 14px;
+/* beforeprint can run while the browser is still using screen media. */
+@media screen {
+  html.printing-resume #resume-preview {
+    position: fixed;
+    width: 210mm;
+    left: -300mm;
+    top: 0;
   }
+}
+
+html.printing-resume {
+  font-size: var(--resume-size, 14px);
 
   #resume-preview {
+    --inset: 7mm;
+    width: 100%;
+    display: flow-root;
     border: 0;
-    padding: 0;
+    padding: var(--inset);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
     overflow-wrap: anywhere;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+  }
+
+  #resume-preview > div {
+    max-width: none;
+  }
+
+  #resume-preview header.p-8 {
+    margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) 0;
+    padding: var(--inset);
+  }
+
+  /* The photo template already has a gutter between its two columns. */
+  #resume-preview .grid-cols-3 {
+    > .py-10 {
+      padding-block: 0;
+      padding-right: 0;
+    }
+
+    > aside {
+      padding-left: 0;
+      padding-bottom: 0;
+    }
+
+    > main {
+      padding-right: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  #resume-preview .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &.compact-resume #resume-preview {
+    line-height: 1.35;
+
+    :is(header, section, h2) {
+      margin-bottom: 0.6rem;
+    }
+
+    :is(.space-y-4, .space-y-6, .space-y-8) > :not(:last-child) {
+      margin-bottom: 0.55rem;
+    }
   }
 
   #resume-preview > .p-8,
@@ -35,7 +93,12 @@
   }
 
   #resume-preview section {
-    margin-bottom: 1rem;
+    margin-bottom: calc(1rem + var(--section-extra, 0px));
+  }
+
+  #resume-preview section:last-child,
+  #resume-preview .grid > section {
+    margin-bottom: 0;
   }
 
   #resume-preview h2 {

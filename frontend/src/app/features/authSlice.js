@@ -1,14 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const token = localStorage.getItem("token");
-const user = localStorage.getItem("user");
 
 const authSlice=createSlice({
     name:'auth',
     initialState:{
         token:token || null,
-        user:user ? JSON.parse(user) :null ,
-        loading:false
+        user:null,
+        loading:Boolean(token)
     },
     reducers:{
         login:(state,action)=>{
@@ -19,8 +18,8 @@ const authSlice=createSlice({
             localStorage.setItem("user", JSON.stringify(action.payload.user));
         },
         logout:(state)=>{
-            state.token='',
-            state.user=null,
+            state.token=null;
+            state.user=null;
             localStorage.removeItem('token')
             localStorage.removeItem('user')
         },

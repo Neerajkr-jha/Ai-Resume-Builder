@@ -124,12 +124,8 @@ export const googleLogin = async (req, res) => {
                 name, email, image: picture,password: hashedPassword,
             })
         }
-        const _id = user._id
-        const token = jwt.sign({ _id, email },
-            process.env.JWT_SECRET, {
-            expiresIn: process.env.JWT_TIMEOUT
-
-        })
+        const token = generateToken(user._id)
+        user.password = undefined
         return res.status(200).json({
             message: "success",
             token,
