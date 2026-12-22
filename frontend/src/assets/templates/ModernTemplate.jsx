@@ -1,3 +1,4 @@
+import ProjectLinks from "../../components/ProjectLinks";
 import ProfileLinks from "../../components/ProfileLinks";
 import { Mail, Phone, MapPin } from "lucide-react";
 
@@ -35,7 +36,7 @@ const ModernTemplate = ({ data, accentColor }) => {
           {data.personal_info?.phone && (
             <div className="flex items-center gap-2">
               <Phone className="size-4" />
-              <span>{data.personal_info.phone}</span>
+              <a href={`tel:${data.personal_info.phone.replace(/[^+0-9]/g, "")}`}>{data.personal_info.phone}</a>
             </div>
           )}
           {data.personal_info?.location && (
@@ -117,40 +118,7 @@ const ModernTemplate = ({ data, accentColor }) => {
                       {p.name}
                     </h3>
 
-                    {/* Project Links */}
-                    <div className="flex gap-3 text-sm whitespace-nowrap">
-                      {/* Live Demo */}
-                      {p.live_link && (
-                        <a
-                          href={
-                            p.live_link.startsWith("http")
-                              ? p.live_link
-                              : `https://${p.live_link}`
-                          }
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-blue-600 hover:underline"
-                        >
-                          Live
-                        </a>
-                      )}
-
-                      {/* GitHub */}
-                      {p.github_link && (
-                        <a
-                          href={
-                            p.github_link.startsWith("http")
-                              ? p.github_link
-                              : `https://${p.github_link}`
-                          }
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-blue-600 hover:underline"
-                        >
-                          GitHub
-                        </a>
-                      )}
-                    </div>
+                    <ProjectLinks project={p} />
                   </div>
 
                   {p.description && (

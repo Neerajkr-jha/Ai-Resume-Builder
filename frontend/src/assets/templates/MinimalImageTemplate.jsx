@@ -1,3 +1,4 @@
+import ProjectLinks from "../../components/ProjectLinks";
 import ProfileLinks from "../../components/ProfileLinks";
 import { Mail, Phone, MapPin } from "lucide-react";
 
@@ -59,7 +60,7 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
               {data.personal_info?.phone && (
                 <div className="flex items-center gap-2">
                   <Phone size={14} style={{ color: accentColor }} />
-                  <span>{data.personal_info.phone}</span>
+                  <a href={`tel:${data.personal_info.phone.replace(/[^+0-9]/g, "")}`}>{data.personal_info.phone}</a>
                 </div>
               )}
               {data.personal_info?.email && (
@@ -188,21 +189,7 @@ const MinimalImageTemplate = ({ data, accentColor }) => {
                         {project.name}
                       </h3>
 
-                      {/* Live Link */}
-                      {project.live_link && (
-                        <a
-                          href={
-                            project.live_link.startsWith("http")
-                              ? project.live_link
-                              : `https://${project.live_link}`
-                          }
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-blue-600 hover:underline whitespace-nowrap"
-                        >
-                          Live
-                        </a>
-                      )}
+                      <ProjectLinks project={project} />
                     </div>
 
                     <p className="text-sm mb-1" style={{ color: accentColor }}>

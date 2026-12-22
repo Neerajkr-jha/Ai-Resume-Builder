@@ -1,3 +1,4 @@
+import ProjectLinks from "../../components/ProjectLinks";
 import ProfileLinks from "../../components/ProfileLinks";
 
 const MinimalTemplate = ({ data, accentColor }) => {
@@ -19,8 +20,8 @@ const MinimalTemplate = ({ data, accentColor }) => {
                 </h1>
 
                 <div className="flex flex-wrap gap-6 text-sm text-gray-600">
-                    {data.personal_info?.email && <span>{data.personal_info.email}</span>}
-                    {data.personal_info?.phone && <span>{data.personal_info.phone}</span>}
+                    {data.personal_info?.email && <a href={`mailto:${data.personal_info.email}`}>{data.personal_info.email}</a>}
+                    {data.personal_info?.phone && <a href={`tel:${data.personal_info.phone.replace(/[^+0-9]/g, "")}`}>{data.personal_info.phone}</a>}
                     {data.personal_info?.location && <span>{data.personal_info.location}</span>}
                     <ProfileLinks info={data.personal_info} />
                 </div>
@@ -75,6 +76,7 @@ const MinimalTemplate = ({ data, accentColor }) => {
                             <div key={index} className="flex flex-col gap-2 justify-between items-baseline">
                                 <h3 className="text-lg font-medium ">{proj.name}</h3>
                                 <p className="text-gray-600">{proj.description}</p>
+                                <ProjectLinks project={proj} />
                             </div>
                         ))}
                     </div>

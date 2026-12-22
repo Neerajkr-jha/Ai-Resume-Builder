@@ -61,6 +61,7 @@ function ResumeBuilder() {
   }
 
   // Progress bar states
+  const [isSaving, setIsSaving] = useState(false);
   const [activeSectionIndex, setActiveSectionIndex] = useState(0);
   const [removeBackground, setRemoveBackground] = useState(false);
 
@@ -119,12 +120,15 @@ function ResumeBuilder() {
 };
 
   // download
-  const downloadResume=()=>{
+  const downloadResume = async () => {
+    await document.fonts.ready;
     window.print();
   }
 
   //save resume 
-  const saveResume=async () => {
+  const saveResume = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
     try {
       let updatedResumeData=structuredClone(resumeData)
 
@@ -143,15 +147,21 @@ function ResumeBuilder() {
         Authorization:token,
       }})
 
-      setResumeData(data.resume)
-      toast.success(data.message)
+      if (!data.resume) throw new Error("Resume was not saved");
+      setResumeData(data.resume);
+      if (canAdvance && !sectionError(activeSection.id, data.resume)) {
+        setActiveSectionIndex(activeSectionIndex + 1);
+      }
+      toast.success("Changes saved");
     } catch (error) {
-      console.error("error saving resume" ,error)
+      toast.error(error.response?.data?.message || "Could not save changes. Please try again.");
+    } finally {
+      setIsSaving(false);
     }
   }
 
   return (
-    <div>
+    <div inert={isSaving} aria-busy={isSaving}>
       <div className="max-w-7xl mx-auto px-4 py-6">
         <Link
           to={"/app"}
@@ -241,8 +251,8 @@ function ResumeBuilder() {
                   </div>
                 )}
                </div>
-               <button onClick={()=>{toast.promise(saveResume,{loading:"Saving..."})}} className='bg-linear-to-br from-blue-100 to-blue-200 ring-blue-300 text-blue-600 ring hover:ring-blue-400 transition-all rounded-md px-6 py-2 mt-6 text-sm'>
-                Save Changes
+               <button onClick={saveResume} disabled={isSaving} className='bg-linear-to-br from-blue-100 to-blue-200 ring-blue-300 text-blue-600 ring hover:ring-blue-400 transition-all rounded-md px-6 py-2 mt-6 text-sm'>
+                {isSaving ? "Saving…" : "Save Changes"}
                </button>
             </div>
           </div>
@@ -263,7 +273,7 @@ function ResumeBuilder() {
                   {resumeData.public ? <EyeIcon className="size-4"/> : <EyeOffIcon className="size-4"/>}
                   {resumeData.public ? 'Public': 'Private'}
                 </button>
-                <button onClick={downloadResume} className='flex items-center p-2 px-4 gap-2 text-xs bg-linear-to-br from-blue-100 to-blue-200 text-blue-600 rounded-xl ring-blue-300 hover:ring transition-color border hover:border-blue-600'>
+                <button onClick={downloadResume} title="Choose Save as PDF for an A4 resume with clickable links" aria-label="Download A4 PDF" className='flex items-center p-2 px-4 gap-2 text-xs bg-linear-to-br from-blue-100 to-blue-200 text-blue-600 rounded-xl ring-blue-300 hover:ring transition-color border hover:border-blue-600'>
                   <DownloadIcon  className="size-4"/>
                 </button>
               </div>

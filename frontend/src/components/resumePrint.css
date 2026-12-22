@@ -1,0 +1,62 @@
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  /* Remove editor and navigation boxes without taking the resume out of page flow. */
+  body :has(#resume-preview) {
+    display: contents !important;
+  }
+
+  :is(body, body *):has(#resume-preview) > :not(#resume-preview, :has(#resume-preview)) {
+    display: none !important;
+  }
+
+  html:has(#resume-preview) {
+    font-size: 14px;
+  }
+
+  #resume-preview {
+    border: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  #resume-preview > .p-8,
+  #resume-preview > div > div.p-8 {
+    padding: 0;
+  }
+
+  #resume-preview header + div.p-8 {
+    padding-top: 1.25rem;
+  }
+
+  #resume-preview section {
+    margin-bottom: 1rem;
+  }
+
+  #resume-preview h2 {
+    margin-bottom: 0.65rem;
+  }
+
+  #resume-preview .leading-relaxed {
+    line-height: 1.45;
+  }
+
+  #resume-preview header,
+  #resume-preview section > :is(div, ul) > div,
+  #resume-preview li {
+    break-inside: avoid;
+  }
+
+  #resume-preview :is(h2, h3) {
+    break-after: avoid;
+  }
+
+  #resume-preview a {
+    text-decoration: underline;
+  }
+}
